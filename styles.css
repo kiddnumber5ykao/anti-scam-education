@@ -1,281 +1,290 @@
-/* ─── Reset & Base ─── */
+/* ─── Reset ─── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
 :root {
-  --gold:    #c9a84c;
-  --gold-lt: #f0d080;
-  --purple:  #552583;
-  --yellow:  #fdb927;
-  --dark:    #0f0f14;
-  --surface: #1a1a24;
-  --card-bg: #20202e;
-  --border:  #2e2e40;
-  --text:    #e8e8f0;
-  --muted:   #888898;
-  --green:   #2ecc71;
-  --red:     #e74c3c;
-  --radius:  12px;
+  --ebay-blue: #3665f3;
+  --ebay-blue-dark: #2851c4;
+  --ebay-red: #e53238;
+  --ebay-yellow: #f5af02;
+  --ebay-green: #86b817;
+  --bg: #f7f7f7;
+  --white: #fff;
+  --border: #e0e0e0;
+  --text: #191919;
+  --muted: #767676;
+  --price: #191919;
+  --radius: 4px;
+  --shadow: 0 1px 3px rgba(0,0,0,.12);
+  --shadow-hover: 0 4px 12px rgba(0,0,0,.16);
+}
+body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+a { color: var(--ebay-blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ─── Top Header ─── */
+.top-header { background: var(--white); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+.top-header-inner {
+  max-width: 1240px; margin: 0 auto; padding: 10px 16px;
+  display: flex; align-items: center; gap: 16px;
 }
 
-body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--dark); color: var(--text); min-height: 100vh; }
+.logo { font-size: 1.8rem; font-weight: 900; letter-spacing: -.02em; flex-shrink: 0; color: #e53238; }
+.logo span { color: #3665f3; }
 
-/* ─── Header ─── */
-.site-header {
-  position: sticky; top: 0; z-index: 100;
-  background: rgba(15,15,20,.94); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
+/* Search */
+.search-form { flex: 1; }
+.search-wrap { display: flex; border: 2px solid #3665f3; border-radius: 24px; overflow: hidden; height: 40px; }
+.search-cat {
+  border: none; border-right: 1px solid var(--border); outline: none;
+  padding: 0 10px; background: #f7f7f7; font-size: .82rem; color: var(--text);
+  cursor: pointer; min-width: 100px;
 }
-.header-inner {
-  max-width: 1280px; margin: 0 auto; padding: 0 24px;
-  height: 64px; display: flex; align-items: center; gap: 32px;
+.search-input { flex: 1; border: none; outline: none; padding: 0 14px; font-size: .95rem; color: var(--text); }
+.search-btn {
+  background: #3665f3; color: #fff; border: none; padding: 0 20px;
+  font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .15s;
 }
-.logo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-.logo-icon { font-size: 1.6rem; }
-.logo-text { font-size: 1.3rem; font-weight: 700; color: var(--gold); letter-spacing: .03em; }
-.nav-links { display: flex; gap: 24px; flex: 1; }
-.nav-links a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s; }
-.nav-links a:hover { color: var(--text); }
-.header-actions { display: flex; gap: 10px; flex-shrink: 0; }
-.btn-primary, .btn-secondary {
-  padding: 7px 18px; border-radius: 8px; font-size: .85rem; font-weight: 600;
-  cursor: pointer; border: none; transition: opacity .2s;
+.search-btn:hover { background: var(--ebay-blue-dark); }
+
+/* Top Nav */
+.top-nav { display: flex; align-items: center; gap: 16px; font-size: .84rem; flex-shrink: 0; }
+.top-nav a { color: var(--text); }
+.cart-link { position: relative; font-size: 1.1rem; }
+.cart-badge {
+  position: absolute; top: -6px; right: -8px;
+  background: var(--ebay-red); color: #fff; font-size: .6rem; font-weight: 700;
+  min-width: 16px; height: 16px; border-radius: 8px; display: flex; align-items: center; justify-content: center; padding: 0 3px;
 }
-.btn-primary  { background: var(--gold); color: #000; }
-.btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
-.btn-primary:hover, .btn-secondary:hover { opacity: .85; }
 
-/* ─── Breadcrumb ─── */
-.breadcrumb-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 10px 24px; }
-.breadcrumb-inner { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--muted); flex-wrap: wrap; }
-.breadcrumb-inner .sep { opacity: .4; }
-.breadcrumb-inner .current { color: var(--text); }
+/* Category Bar */
+.cat-bar { background: #f7f7f7; border-top: 1px solid var(--border); }
+.cat-bar-inner {
+  max-width: 1240px; margin: 0 auto; padding: 0 16px;
+  display: flex; gap: 0; overflow-x: auto;
+}
+.cat-item {
+  padding: 8px 16px; font-size: .84rem; color: var(--text); white-space: nowrap;
+  border-bottom: 3px solid transparent; transition: all .15s; display: block;
+}
+.cat-item:hover { color: var(--ebay-blue); text-decoration: none; border-bottom-color: var(--ebay-blue); }
+.cat-item.active { color: var(--ebay-blue); border-bottom-color: var(--ebay-blue); font-weight: 700; }
 
-/* ─── Card Hero ─── */
-.card-hero { border-bottom: 1px solid var(--border); background: var(--surface); }
-.card-hero-inner { max-width: 1280px; margin: 0 auto; padding: 40px 24px; display: grid; grid-template-columns: 340px 1fr; gap: 48px; }
+/* ─── Main Layout ─── */
+.main-layout { max-width: 1240px; margin: 16px auto; padding: 0 16px; display: flex; gap: 20px; align-items: flex-start; }
 
-/* Card Visual */
-.card-visual-col { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-.card-visual-wrap { display: flex; flex-direction: column; align-items: center; gap: 0; }
+/* ─── Sidebar ─── */
+.sidebar { width: 220px; flex-shrink: 0; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 0; overflow: hidden; }
+.sidebar-section { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.sidebar-section:last-child { border-bottom: none; }
+.sidebar-title { font-weight: 700; font-size: .84rem; margin-bottom: 10px; color: var(--text); }
+.sidebar-check { display: flex; align-items: center; gap: 7px; font-size: .84rem; padding: 3px 0; cursor: pointer; color: var(--text); }
+.sidebar-check:hover { color: var(--ebay-blue); }
+.sidebar-check input[type=checkbox] { accent-color: var(--ebay-blue); cursor: pointer; }
 
-.card-art {
-  width: 200px; height: 280px;
-  background: linear-gradient(145deg, #1a0a3a, #0d1a4a);
-  border-radius: 10px 10px 0 0;
-  border: 2px solid rgba(201,168,76,.35);
-  border-bottom: none;
+.price-range { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.price-range input {
+  width: 72px; border: 1px solid var(--border); border-radius: 3px;
+  padding: 5px 7px; font-size: .82rem; outline: none;
+}
+.price-range input:focus { border-color: var(--ebay-blue); }
+.price-range span { color: var(--muted); }
+.price-range-btn {
+  background: var(--ebay-blue); color: #fff; border: none; border-radius: 3px;
+  padding: 5px 12px; font-size: .82rem; font-weight: 600; cursor: pointer; width: 100%;
+}
+.price-range-btn:hover { background: var(--ebay-blue-dark); }
+
+/* ─── Content ─── */
+.content { flex: 1; min-width: 0; }
+
+/* Result Bar */
+.result-bar {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 10px 14px; margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.result-info { display: flex; align-items: baseline; gap: 8px; font-size: .88rem; }
+#result-query-label { font-weight: 700; font-size: 1rem; }
+.result-count { color: var(--muted); }
+.result-controls { display: flex; align-items: center; gap: 12px; }
+.sort-label { font-size: .84rem; color: var(--muted); }
+#sort-select { border: 1px solid var(--border); border-radius: 3px; padding: 4px 8px; font-size: .84rem; outline: none; cursor: pointer; }
+#sort-select:focus { border-color: var(--ebay-blue); }
+
+.view-toggle { display: flex; border: 1px solid var(--border); border-radius: 3px; overflow: hidden; }
+.view-btn { background: var(--white); border: none; padding: 4px 9px; font-size: 1rem; cursor: pointer; color: var(--muted); }
+.view-btn.active { background: var(--ebay-blue); color: #fff; }
+
+/* ─── Product Grid ─── */
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.product-grid.list-view { grid-template-columns: 1fr; }
+
+/* ─── Product Card (Grid) ─── */
+.pcard {
+  background: var(--white); border: 1px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; cursor: pointer; transition: box-shadow .2s;
+  display: flex; flex-direction: column;
+}
+.pcard:hover { box-shadow: var(--shadow-hover); border-color: #aaa; }
+
+.pcard-img {
+  background: linear-gradient(145deg, #f0f0f8, #e8e8f5);
+  height: 200px; display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+.pcard-art {
+  width: 110px; height: 154px; border-radius: 6px;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 8px; position: relative; overflow: hidden;
-  box-shadow: 0 12px 40px rgba(0,0,0,.6);
+  gap: 5px; position: relative; overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25);
 }
-.card-art::before {
-  content: '';
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(201,168,76,.12) 0%, transparent 70%);
+.pcard-art::before { content: ''; position: absolute; inset: 0; background: var(--art-bg); }
+.pcard-art .art-emoji { font-size: 2.2rem; position: relative; z-index: 1; }
+.pcard-art .art-name  { font-size: .48rem; font-weight: 800; letter-spacing: .12em; color: rgba(255,255,255,.8); text-transform: uppercase; position: relative; z-index: 1; }
+.pcard-art .art-year  { font-size: .44rem; color: rgba(255,220,100,.9); position: relative; z-index: 1; }
+.pcard-art .art-sig   { font-family: 'Brush Script MT', cursive; font-size: 1.1rem; color: rgba(255,220,100,.9); position: relative; z-index: 1; transform: rotate(-5deg); }
+.pcard-art .art-num   { position: absolute; bottom: -4px; right: 4px; font-size: 3.5rem; font-weight: 900; color: #fff; opacity: .06; line-height: 1; }
+
+/* PSA badge on card */
+.psa-badge {
+  position: absolute; bottom: 8px; left: 8px;
+  background: #1a5c30; border: 1px solid #2ecc71; color: #2ecc71;
+  font-size: .6rem; font-weight: 800; padding: 2px 7px; border-radius: 3px;
+  letter-spacing: .05em;
 }
-.card-number-bg {
-  position: absolute; bottom: -8px; right: 6px;
-  font-size: 6rem; font-weight: 900; color: #fff; opacity: .06; line-height: 1;
+.serial-badge {
+  position: absolute; top: 8px; right: 8px;
+  background: rgba(0,0,0,.6); color: #ffd700;
+  font-size: .6rem; font-weight: 700; padding: 2px 7px; border-radius: 3px;
 }
-.card-art-jersey { font-size: 3.5rem; position: relative; z-index: 1; }
-.card-art-name { font-size: .65rem; font-weight: 800; letter-spacing: .15em; color: rgba(255,255,255,.75); text-transform: uppercase; position: relative; z-index: 1; }
-.card-art-year { font-size: .58rem; color: var(--gold-lt); position: relative; z-index: 1; }
-.card-art-sig { font-family: 'Brush Script MT', cursive; font-size: 1.8rem; color: rgba(201,168,76,.9); position: relative; z-index: 1; transform: rotate(-6deg); margin-top: 4px; }
-
-.psa-slab {
-  width: 200px; background: linear-gradient(135deg, #1a3a2a, #0d2a1a);
-  border: 2px solid var(--green); border-top: none;
-  border-radius: 0 0 10px 10px;
-  padding: 10px 14px; display: flex; flex-direction: column; align-items: center; gap: 2px;
-}
-.psa-top { display: flex; align-items: baseline; gap: 8px; }
-.psa-brand { font-size: .85rem; font-weight: 900; color: var(--green); letter-spacing: .1em; }
-.psa-grade { font-size: 2rem; font-weight: 900; color: var(--green); line-height: 1; }
-.psa-label { font-size: .65rem; font-weight: 700; color: rgba(46,204,113,.7); letter-spacing: .12em; }
-.psa-cert { font-size: .6rem; color: rgba(255,255,255,.35); margin-top: 2px; }
-
-.card-thumbnails { display: flex; gap: 8px; }
-.thumb {
-  padding: 5px 12px; border-radius: 6px; font-size: .75rem; cursor: pointer;
-  border: 1px solid var(--border); color: var(--muted); transition: all .2s;
-}
-.thumb.active, .thumb:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,.08); }
-
-/* Card Info */
-.card-info-col { display: flex; flex-direction: column; gap: 20px; padding-top: 4px; }
-.card-info-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 4px 12px; background: rgba(46,204,113,.12); border: 1px solid var(--green);
-  border-radius: 20px; font-size: .72rem; font-weight: 700; color: var(--green); letter-spacing: .08em;
-  width: fit-content;
-}
-.card-info-title { font-size: clamp(1.4rem, 2.5vw, 1.9rem); font-weight: 800; line-height: 1.25; }
-.card-info-subtitle { font-size: .88rem; color: var(--muted); }
-
-.card-specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.spec-item { background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
-.spec-k { font-size: .7rem; color: var(--muted); margin-bottom: 3px; }
-.spec-v { font-size: .88rem; font-weight: 700; }
-.spec-v.gold { color: var(--gold); }
-
-.price-history { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
-.ph-label { font-size: .72rem; color: var(--muted); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 12px; }
-.ph-list { display: flex; flex-direction: column; gap: 8px; }
-.ph-row { display: flex; align-items: center; gap: 12px; font-size: .84rem; }
-.ph-date { color: var(--muted); font-size: .78rem; flex-shrink: 0; width: 90px; }
-.ph-price { font-weight: 700; color: var(--gold); flex: 1; }
-.ph-tag { font-size: .68rem; padding: 2px 8px; border-radius: 4px; background: rgba(255,255,255,.07); color: var(--muted); flex-shrink: 0; }
-
-/* ─── Listings Section ─── */
-.listings-section { max-width: 1280px; margin: 0 auto; padding: 36px 24px 64px; }
-.listings-inner {}
-
-.listings-header {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
-}
-.listings-header h2 { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-.listings-count {
-  background: rgba(201,168,76,.15); border: 1px solid rgba(201,168,76,.3);
-  color: var(--gold); font-size: .75rem; font-weight: 700;
-  padding: 2px 10px; border-radius: 20px;
+.hot-badge {
+  position: absolute; top: 8px; left: 8px;
+  background: #c0392b; color: #fff;
+  font-size: .6rem; font-weight: 800; padding: 2px 7px; border-radius: 3px;
 }
 
-.listings-controls { display: flex; align-items: center; gap: 12px; }
-.listings-controls select {
-  background: var(--card-bg); border: 1px solid var(--border); color: var(--text);
-  border-radius: 8px; padding: 6px 10px; font-size: .84rem; outline: none;
-}
-.listings-controls select:focus { border-color: var(--gold); }
+.pcard-body { padding: 10px 12px; flex: 1; }
+.pcard-title { font-size: .84rem; line-height: 1.35; color: var(--text); margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pcard-title:hover { color: var(--ebay-blue); }
 
-.toggle-group { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-.toggle-btn {
-  padding: 6px 14px; font-size: .82rem; font-weight: 600; cursor: pointer;
-  background: transparent; color: var(--muted); border: none; transition: all .2s;
-}
-.toggle-btn.active { background: var(--gold); color: #000; }
-.toggle-btn:hover:not(.active) { background: rgba(255,255,255,.06); color: var(--text); }
+.pcard-price { font-size: 1.1rem; font-weight: 700; color: var(--price); }
+.pcard-price-label { font-size: .72rem; color: var(--muted); }
+.pcard-buynow { font-size: .78rem; color: var(--muted); margin-top: 1px; }
+.pcard-bids   { font-size: .76rem; color: var(--muted); margin-top: 2px; }
+.pcard-ship   { font-size: .76rem; margin-top: 3px; }
+.ship-free { color: var(--ebay-green); font-weight: 600; }
+.ship-paid { color: var(--muted); }
+.pcard-timer  { font-size: .76rem; font-weight: 600; margin-top: 2px; }
+.timer-urgent { color: var(--ebay-red); }
+.timer-safe   { color: var(--muted); }
 
-/* ─── Table ─── */
-.listings-table-wrap { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
-.listings-table { width: 100%; border-collapse: collapse; }
-.listings-table thead { background: var(--surface); }
-.listings-table th {
-  padding: 12px 16px; text-align: left; font-size: .75rem; font-weight: 700;
-  color: var(--muted); letter-spacing: .06em; text-transform: uppercase;
-  border-bottom: 1px solid var(--border);
-}
-.listings-table tbody tr {
-  background: var(--card-bg); border-bottom: 1px solid var(--border);
-  transition: background .15s;
-}
-.listings-table tbody tr:last-child { border-bottom: none; }
-.listings-table tbody tr:hover { background: #252536; }
-.listings-table td { padding: 14px 16px; font-size: .88rem; vertical-align: middle; }
+.pcard-footer { padding: 8px 12px; border-top: 1px solid #f0f0f0; }
+.btn-watchlist { background: none; border: 1px solid var(--border); border-radius: 3px; padding: 5px 10px; font-size: .78rem; cursor: pointer; color: var(--muted); width: 100%; transition: all .15s; }
+.btn-watchlist:hover { border-color: var(--ebay-blue); color: var(--ebay-blue); }
 
-/* Seller cell */
-.seller-cell { display: flex; align-items: center; gap: 10px; }
-.seller-avatar {
-  width: 36px; height: 36px; border-radius: 50%; background: var(--surface);
-  border: 2px solid var(--border); display: flex; align-items: center; justify-content: center;
-  font-size: 1rem; flex-shrink: 0;
-}
-.seller-info {}
-.seller-name { font-weight: 700; font-size: .88rem; }
-.seller-rating { font-size: .72rem; color: var(--muted); margin-top: 1px; }
-.star { color: #f1c40f; }
-.seller-badge { display: inline-block; font-size: .62rem; padding: 1px 6px; border-radius: 3px; margin-left: 5px; vertical-align: middle; }
-.badge-top { background: rgba(201,168,76,.2); color: var(--gold); border: 1px solid rgba(201,168,76,.4); }
-.badge-verified { background: rgba(46,204,113,.15); color: var(--green); border: 1px solid rgba(46,204,113,.3); }
+/* ─── List View Card ─── */
+.product-grid.list-view .pcard { flex-direction: row; height: 130px; }
+.product-grid.list-view .pcard-img { width: 130px; height: 130px; flex-shrink: 0; }
+.product-grid.list-view .pcard-art { width: 80px; height: 112px; }
+.product-grid.list-view .pcard-body { display: flex; flex-direction: column; justify-content: center; padding: 10px 14px; }
+.product-grid.list-view .pcard-footer { display: flex; align-items: center; border-top: none; border-left: 1px solid #f0f0f0; width: 140px; flex-shrink: 0; }
+.product-grid.list-view .pcard-title { -webkit-line-clamp: 2; font-size: .9rem; }
 
-/* Type cell */
-.type-auction { color: var(--gold); font-weight: 700; font-size: .82rem; }
-.type-buynow  { color: #74b9ff; font-weight: 700; font-size: .82rem; }
-
-/* Price cell */
-.price-main { font-size: 1.05rem; font-weight: 800; color: var(--gold); }
-.price-note { font-size: .72rem; color: var(--muted); margin-top: 2px; }
-
-/* Shipping cell */
-.ship-free { color: var(--green); font-weight: 600; font-size: .82rem; }
-.ship-paid { font-size: .82rem; color: var(--muted); }
-
-/* Bids / Timer cell */
-.bids-cell { display: flex; flex-direction: column; gap: 2px; }
-.bids-count { font-size: .82rem; color: var(--muted); }
-.timer { font-size: .82rem; font-weight: 600; color: var(--red); }
-.timer.safe { color: var(--muted); }
-
-/* Location */
-.location { font-size: .82rem; color: var(--muted); }
-
-/* Action buttons */
-.btn-bid-sm {
-  background: var(--gold); color: #000; border: none; border-radius: 8px;
-  padding: 8px 16px; font-size: .82rem; font-weight: 700; cursor: pointer;
-  white-space: nowrap; transition: background .2s, transform .1s;
-}
-.btn-bid-sm:hover { background: var(--gold-lt); transform: scale(1.04); }
-.btn-buy-sm {
-  background: var(--purple); color: #fff; border: none; border-radius: 8px;
-  padding: 8px 16px; font-size: .82rem; font-weight: 700; cursor: pointer;
-  white-space: nowrap; transition: background .2s;
-}
-.btn-buy-sm:hover { background: #6a2fa3; }
+/* ─── Empty State ─── */
+.empty-state { text-align: center; padding: 60px 20px; }
+.empty-icon  { font-size: 3rem; margin-bottom: 12px; }
+.empty-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+.empty-sub   { color: var(--muted); }
 
 /* ─── Modal ─── */
 .modal-overlay {
-  position: fixed; inset: 0; background: rgba(0,0,0,.75);
+  position: fixed; inset: 0; background: rgba(0,0,0,.55);
   display: flex; align-items: center; justify-content: center;
-  z-index: 999; opacity: 0; pointer-events: none;
-  transition: opacity .25s; padding: 20px;
+  z-index: 999; opacity: 0; pointer-events: none; transition: opacity .2s; padding: 20px;
 }
 .modal-overlay.open { opacity: 1; pointer-events: all; }
 .modal {
-  background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
-  max-width: 480px; width: 100%; max-height: 90vh; overflow-y: auto;
-  position: relative; transform: translateY(20px); transition: transform .25s;
+  background: var(--white); border-radius: 8px;
+  max-width: 580px; width: 100%; max-height: 90vh; overflow-y: auto;
+  position: relative; transform: translateY(16px); transition: transform .2s;
+  box-shadow: 0 8px 40px rgba(0,0,0,.25);
 }
 .modal-overlay.open .modal { transform: translateY(0); }
 .modal-close {
-  position: absolute; top: 14px; right: 14px;
-  background: rgba(255,255,255,.08); border: none; color: var(--text);
-  width: 32px; height: 32px; border-radius: 50%; font-size: .9rem;
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  position: absolute; top: 12px; right: 12px;
+  background: #f0f0f0; border: none; width: 30px; height: 30px; border-radius: 50%;
+  font-size: .9rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
 }
-.modal-close:hover { background: rgba(255,255,255,.15); }
-.modal-body { padding: 28px; }
-.modal-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 6px; }
-.modal-sub { font-size: .82rem; color: var(--muted); margin-bottom: 20px; }
-.modal-price-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px; }
-.modal-price-big { font-size: 2rem; font-weight: 900; color: var(--gold); }
-.modal-price-label { font-size: .78rem; color: var(--muted); }
-.modal-input-row { display: flex; gap: 10px; margin-bottom: 12px; }
-.modal-input {
-  flex: 1; background: var(--surface); border: 1px solid var(--border); color: var(--text);
-  border-radius: 8px; padding: 10px 14px; font-size: .95rem; outline: none;
+.modal-close:hover { background: #e0e0e0; }
+
+/* Modal Content */
+.modal-top { display: flex; gap: 20px; padding: 24px; border-bottom: 1px solid var(--border); }
+.modal-art-wrap { width: 160px; flex-shrink: 0; }
+.modal-art {
+  width: 140px; height: 196px; border-radius: 8px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 7px; position: relative; box-shadow: var(--shadow);
 }
-.modal-input:focus { border-color: var(--gold); }
-.modal-btn-confirm {
-  background: var(--gold); color: #000; border: none; border-radius: 8px;
-  padding: 10px 20px; font-size: .92rem; font-weight: 700; cursor: pointer;
-  width: 100%; margin-top: 4px; transition: background .2s;
+.modal-art::before { content: ''; position: absolute; inset: 0; background: var(--art-bg); }
+.modal-art .art-emoji { font-size: 3rem; position: relative; z-index: 1; }
+.modal-art .art-name  { font-size: .56rem; font-weight: 800; letter-spacing: .14em; color: rgba(255,255,255,.8); text-transform: uppercase; position: relative; z-index: 1; }
+.modal-art .art-year  { font-size: .52rem; color: rgba(255,220,100,.9); position: relative; z-index: 1; }
+.modal-art .art-sig   { font-family: 'Brush Script MT', cursive; font-size: 1.5rem; color: rgba(255,220,100,.9); position: relative; z-index: 1; transform: rotate(-6deg); }
+.modal-art .art-num   { position: absolute; bottom: -4px; right: 5px; font-size: 5rem; font-weight: 900; color: #fff; opacity: .06; line-height: 1; }
+
+.modal-main { flex: 1; }
+.modal-set   { font-size: .75rem; color: var(--muted); margin-bottom: 4px; }
+.modal-title { font-size: 1.05rem; font-weight: 700; line-height: 1.35; margin-bottom: 8px; }
+.modal-price-block { margin: 12px 0; }
+.modal-price-label { font-size: .75rem; color: var(--muted); }
+.modal-price { font-size: 1.6rem; font-weight: 700; color: var(--text); }
+.modal-bids  { font-size: .82rem; color: var(--muted); margin-top: 2px; }
+.modal-timer { font-size: .82rem; font-weight: 700; margin-top: 2px; }
+.modal-ship  { font-size: .82rem; margin: 8px 0; }
+.modal-buynow-price { font-size: .88rem; margin-top: 4px; color: var(--muted); }
+
+.modal-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.btn-bid-modal {
+  background: var(--ebay-blue); color: #fff; border: none; border-radius: 20px;
+  padding: 10px; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .15s;
 }
-.modal-btn-confirm:hover { background: var(--gold-lt); }
-.modal-note { font-size: .75rem; color: var(--muted); text-align: center; margin-top: 10px; line-height: 1.5; }
+.btn-bid-modal:hover { background: var(--ebay-blue-dark); }
+.btn-buy-modal {
+  background: var(--ebay-yellow); color: var(--text); border: none; border-radius: 20px;
+  padding: 10px; font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .15s;
+}
+.btn-buy-modal:hover { background: #e0a000; }
+.btn-watch-modal {
+  background: var(--white); color: var(--ebay-blue); border: 1px solid var(--ebay-blue);
+  border-radius: 20px; padding: 8px; font-size: .85rem; font-weight: 600; cursor: pointer;
+}
+
+.modal-specs { padding: 16px 24px; border-bottom: 1px solid var(--border); }
+.modal-specs-title { font-weight: 700; font-size: .88rem; margin-bottom: 10px; }
+.specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.spec-row { display: flex; gap: 6px; font-size: .82rem; }
+.spec-k { color: var(--muted); width: 80px; flex-shrink: 0; }
+.spec-v { font-weight: 600; color: var(--text); }
+.spec-v.green { color: #1a7a3a; }
+
+.modal-desc { padding: 14px 24px 20px; font-size: .84rem; line-height: 1.6; color: #444; }
+.modal-seller-row { padding: 14px 24px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; font-size: .84rem; }
+.seller-av { width: 32px; height: 32px; border-radius: 50%; background: #f0f0f0; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
 
 /* ─── Footer ─── */
-.site-footer { text-align: center; padding: 24px; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--border); }
+.site-footer { background: #333; color: #ccc; margin-top: 40px; }
+.footer-inner { max-width: 1240px; margin: 0 auto; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.footer-logo { font-size: 1.4rem; font-weight: 900; color: #e53238; }
+.footer-logo span { color: #3665f3; }
+.footer-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+.footer-links a { color: #ccc; font-size: .82rem; }
+.footer-note { font-size: .75rem; color: #888; }
 
 /* ─── Responsive ─── */
 @media (max-width: 900px) {
-  .card-hero-inner { grid-template-columns: 1fr; }
-  .card-visual-col { flex-direction: row; align-items: flex-start; gap: 24px; }
+  .sidebar { display: none; }
+  .top-nav a:not(.cart-link) { display: none; }
 }
-@media (max-width: 640px) {
-  .nav-links { display: none; }
-  .listings-table th:nth-child(4),
-  .listings-table td:nth-child(4),
-  .listings-table th:nth-child(6),
-  .listings-table td:nth-child(6) { display: none; }
+@media (max-width: 600px) {
+  .search-cat { display: none; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
 }

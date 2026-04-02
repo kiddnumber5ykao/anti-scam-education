@@ -1,8 +1,7 @@
 'use strict';
 
-// ─── Seller Listings Data ────────────────────────────────────────────────────
-// All listings are for the same card: 1996-97 Topps Chrome Kobe Bryant RC Auto PSA 10
-const LISTINGS = [
+// ─── Product Data ─────────────────────────────────────────────────────────────
+const PRODUCTS = [
   {
     id: 1,
     seller: { name: "KobeCardKing", avatar: "👑", rating: 4.98, reviews: 2341, badges: ["top", "verified"] },
