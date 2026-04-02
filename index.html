@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kobe Bryant PSA 10 簽名卡市場</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🏀</span>
+        <span class="logo-text">CardVault</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#">首頁</a>
+        <a href="#">NBA 卡</a>
+        <a href="#">Kobe Bryant</a>
+        <a href="#">我的收藏</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-secondary">登入</button>
+        <button class="btn-primary">註冊</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">PSA 10 · GEM MINT</div>
+      <h1>Kobe Bryant<br /><span>簽名卡收藏市場</span></h1>
+      <p>全站商品皆附 PSA 10 鑑定，真品保證，安心交易</p>
+      <div class="hero-stats">
+        <div class="stat"><strong>248</strong><span>件商品</span></div>
+        <div class="stat"><strong>3,812</strong><span>成交紀錄</span></div>
+        <div class="stat"><strong>100%</strong><span>正品保證</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <div class="filter-group">
+        <label>排序</label>
+        <select id="sort-select">
+          <option value="price-asc">價格：低到高</option>
+          <option value="price-desc">價格：高到低</option>
+          <option value="newest">最新上架</option>
+          <option value="ending">即將結標</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>年份</label>
+        <select id="year-select">
+          <option value="all">全部</option>
+          <option value="1996">1996-97</option>
+          <option value="1997">1997-98</option>
+          <option value="2000">2000-01</option>
+          <option value="2003">2003-04</option>
+          <option value="2007">2007-08</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>類型</label>
+        <select id="type-select">
+          <option value="all">全部</option>
+          <option value="rookie">新秀卡</option>
+          <option value="auto">簽名卡</option>
+          <option value="patch">Patch 卡</option>
+          <option value="refractor">折射卡</option>
+        </select>
+      </div>
+      <div class="filter-group search-group">
+        <input type="text" id="search-input" placeholder="搜尋卡片名稱..." />
+      </div>
+      <div class="results-count" id="results-count">顯示 12 件</div>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <main class="main-content">
+    <div class="product-grid" id="product-grid">
+      <!-- Cards injected by JS -->
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>© 2026 CardVault · 所有卡片均附 PSA 認證證書 · 僅供收藏教育用途</p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
